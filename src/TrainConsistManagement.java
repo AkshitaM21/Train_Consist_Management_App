@@ -1,32 +1,30 @@
-import java.util.LinkedHashSet;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TrainConsistManagement {
 
     public static void main(String[] args) {
 
         System.out.println("====================================");
-        System.out.println(" UC5 - Preserve Insertion Order of Bogies ");
+        System.out.println(" UC6 - Map Bogie to Capacity ");
         System.out.println("====================================\n");
 
-        // Create LinkedHashSet
-        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
+        // Create HashMap
+        Map<String, Integer> bogieCapacityMap = new HashMap<>();
 
-        // Add bogies
-        trainFormation.add("Engine");
-        trainFormation.add("Sleeper");
-        trainFormation.add("Cargo");
-        trainFormation.add("Guard");
+        // Insert bogie-capacity pairs
+        bogieCapacityMap.put("Sleeper", 72);
+        bogieCapacityMap.put("AC Chair", 60);
+        bogieCapacityMap.put("First Class", 40);
 
-        // Attempt duplicate insertion
-        trainFormation.add("Sleeper"); // duplicate (ignored)
+        System.out.println("Bogie Capacity Mapping Created:\n");
 
-        // Display formation
-        System.out.println("Train Formation (after adding bogies):");
-        System.out.println("[Engine, Sleeper, Cargo, Guard, Sleeper]\n");
+        // Iterate using entrySet()
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println("Bogie: " + entry.getKey() +
+                    " | Capacity: " + entry.getValue());
+        }
 
-        System.out.println("Final Train Formation (duplicates removed, order preserved):");
-        System.out.println(trainFormation + "\n");
-
-        System.out.println("UC5 operations completed successfully...");
+        System.out.println("\nUC6 operations completed successfully...");
     }
 }
