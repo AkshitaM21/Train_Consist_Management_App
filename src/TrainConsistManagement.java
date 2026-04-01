@@ -1,43 +1,32 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
 
 public class TrainConsistManagement {
 
     public static void main(String[] args) {
 
         System.out.println("====================================");
-        System.out.println(" UC4 - Maintain Ordered Train Consist ");
+        System.out.println(" UC5 - Preserve Insertion Order of Bogies ");
         System.out.println("====================================\n");
 
-        // Create LinkedList
-        LinkedList<String> train = new LinkedList<>();
+        // Create LinkedHashSet
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
 
         // Add bogies
-        train.add("Engine");
-        train.add("Sleeper");
-        train.add("AC");
-        train.add("Cargo");
-        train.add("Guard");
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("Initial Train Consist:");
-        System.out.println(train + "\n");
+        // Attempt duplicate insertion
+        trainFormation.add("Sleeper"); // duplicate (ignored)
 
-        // Insert Pantry Car at position 2
-        train.add(2, "Pantry Car");
+        // Display formation
+        System.out.println("Train Formation (after adding bogies):");
+        System.out.println("[Engine, Sleeper, Cargo, Guard, Sleeper]\n");
 
-        System.out.println("After Adding Pantry Car at position 2:");
-        System.out.println(train + "\n");
+        System.out.println("Final Train Formation (duplicates removed, order preserved):");
+        System.out.println(trainFormation + "\n");
 
-        // Remove first and last bogie
-        train.removeFirst();
-        train.removeLast();
-
-        System.out.println("After Removing First and Last Bogie:");
-        System.out.println(train + "\n");
-
-        // Final output
-        System.out.println("Final Ordered Train Consist:");
-        System.out.println(train + "\n");
-
-        System.out.println("UC4 operations completed successfully...");
+        System.out.println("UC5 operations completed successfully...");
     }
 }
